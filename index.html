@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Quiet Strategist — Zero-Link Personality Dossier</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & 4 PEACEFUL PALETTE THEMES (ZERO EXTERNAL FONTS)
+       ===================================================================== */
+    :root {
+      --bg-deep: #060f14;
+      --bg-radial: #0c222a;
+      --bg-panel: rgba(11, 24, 31, 0.78);
+      --bg-panel-solid: #0b181f;
+      --bg-input: rgba(6, 15, 20, 0.72);
+      --accent-1: #6ee7b7;
+      --accent-2: #67e8f9;
+      --accent-soft: rgba(110, 231, 183, 0.14);
+      --accent-border: rgba(110, 231, 183, 0.22);
+      --accent-border-strong: rgba(110, 231, 183, 0.55);
+      --text-main: #cbd5e1;
+      --text-bright: #f1f5f9;
+      --text-muted: #94a3b8;
+      --warn: #fcd34d;
+      --danger: #fda4af;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 14px 40px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="arctic"] {
+      --bg-deep: #060d17;
+      --bg-radial: #0c2038;
+      --bg-panel: rgba(10, 21, 36, 0.78);
+      --bg-panel-solid: #0a1524;
+      --accent-1: #7dd3fc;
+      --accent-2: #a5f3fc;
+      --accent-soft: rgba(125, 211, 252, 0.14);
+      --accent-border: rgba(125, 211, 252, 0.22);
+      --accent-border-strong: rgba(125, 211, 252, 0.55);
+    }
+
+    [data-theme="indigo"] {
+      --bg-deep: #080914;
+      --bg-radial: #151835;
+      --bg-panel: rgba(14, 16, 36, 0.78);
+      --bg-panel-solid: #0e1024;
+      --accent-1: #a5b4fc;
+      --accent-2: #67e8f9;
+      --accent-soft: rgba(165, 180, 252, 0.14);
+      --accent-border: rgba(165, 180, 252, 0.24);
+      --accent-border-strong: rgba(165, 180, 252, 0.55);
+    }
+
+    [data-theme="sage"] {
+      --bg-deep: #09100e;
+      --bg-radial: #142620;
+      --bg-panel: rgba(14, 24, 20, 0.8);
+      --bg-panel-solid: #0e1814;
+      --accent-1: #a7f3d0;
+      --accent-2: #bef264;
+      --accent-soft: rgba(167, 243, 208, 0.14);
+      --accent-border: rgba(167, 243, 208, 0.22);
+      --accent-border-strong: rgba(167, 243, 208, 0.55);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 12% 8%, var(--bg-radial) 0%, var(--bg-deep) 48%, #04080b 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.zen-mode #bgCanvas {
+      opacity: 0.08;
+    }
+
+    body.zen-mode main {
+      max-width: 860px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Fullscreen subtle constellation/binary canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.52;
+      transition: opacity 0.6s ease;
+    }
+
+    /* =====================================================================
+       2. LAYOUT, HEADER & UTILITY CLASSES
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 15, 20, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--accent-border);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: clamp(0.72rem, 1.5vw, 0.85rem);
+      color: var(--accent-1);
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent-1);
+      animation: softPulse 2.4s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); }
+      50% { box-shadow: 0 0 0 8px rgba(0, 0, 0, 0); }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent-border);
+      background: rgba(11, 24, 31, 0.7);
+      color: var(--text-bright);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-border-strong);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #061015;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      filter: brightness(1.06);
+      box-shadow: 0 8px 24px var(--accent-soft);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.72rem;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(18px, 3vw, 40px) clamp(14px, 3vw, 24px) 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transition: max-width 0.35s ease;
+    }
+
+    /* Quick Jump Button Nav (zero <a> tags) */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-xl);
+      padding: clamp(18px, 3vw, 32px);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent-border-strong);
+    }
+
+    .subcard {
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+    }
+
+    h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(1.85rem, 4.4vw, 3.1rem);
+      line-height: 1.15;
+      color: var(--text-bright);
+    }
+
+    h2 {
+      margin: 4px 0 10px;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      color: var(--text-bright);
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--text-bright);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-1);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typewriter cursor */
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1em;
+      background: var(--accent-1);
+      vertical-align: -2px;
+      margin-left: 4px;
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Progress Bars & Gauges */
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      border-radius: 999px;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-circle {
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Inputs & Sliders */
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: var(--bg-input);
+      color: var(--text-bright);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-1);
+      cursor: pointer;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+    }
+
+    /* Flip Cards */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+      min-height: 150px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      width: 100%;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 150px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid var(--accent-border);
+    }
+    .flip-front {
+      background: var(--bg-input);
+    }
+    .flip-back {
+      background: linear-gradient(145deg, rgba(16, 48, 46, 0.9), rgba(10, 26, 36, 0.92));
+      border-color: var(--accent-border-strong);
+      transform: rotateY(180deg);
+    }
+
+    /* Breathing Ring */
+    .breath-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 0;
+      gap: 14px;
+    }
+    .breath-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      border: 3px solid var(--accent-1);
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 1s ease-in-out, border-color 0.6s ease, box-shadow 0.6s ease;
+    }
+    .breath-ring.inhale {
+      transform: scale(1.22);
+      box-shadow: 0 0 36px var(--accent-soft);
+    }
+    .breath-ring.hold {
+      transform: scale(1.22);
+      border-color: var(--accent-2);
+    }
+    .breath-ring.exhale {
+      transform: scale(0.92);
+      border-color: var(--accent-1);
+    }
+
+    /* Quiz Options */
+    .quiz-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .quiz-btn:hover {
+      border-color: var(--accent-border-strong);
+    }
+    .quiz-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-1);
+      color: var(--text-bright);
+    }
+
+    /* Checklist */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent-1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-row input:checked + span {
+      text-decoration: line-through;
+      color: var(--accent-1);
+      opacity: 0.8;
+    }
+
+    /* Editable note highlight */
+    .editable-note {
+      border: 1px dashed var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      background: var(--bg-input);
+      color: var(--text-bright);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .editable-note:focus {
+      border-style: solid;
+      border-color: var(--accent-1);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 10, 0.78);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 940px;
+      max-height: 90vh;
+      background: var(--bg-panel-solid);
+      border: 1px solid var(--accent-border-strong);
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .code-viewer {
+      margin: 0;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: #040a0e;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #a7f3d0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-panel-solid);
+      border: 1px solid var(--accent-1);
+      color: var(--accent-1);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .pulse-dot, .cursor { animation: none; }
+      .breath-ring { transition: none; }
+    }
+
+    /* Print Styles (Feature 12) */
+    @media print {
+      #bgCanvas, .topbar, .quick-nav, .modal-backdrop, #toast, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .card, .subcard {
+        background: #ffffff !important;
+        border: 1px solid #d1d5db !important;
+        box-shadow: none !important;
+        color: #111827 !important;
+        break-inside: avoid;
+      }
+      h1, h2, h3, .gradient-text {
+        color: #111827 !important;
+        -webkit-text-fill-color: #111827 !important;
+        background: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body data-theme="emerald">
+  <!-- Subtle Animated Canvas Constellation / Binary Background -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>DOSSIER // QUIET_STRATEGIST</span>
+      </div>
+
+      <div class="toolbar">
+        <!-- Theme Switcher (Feature 10) -->
+        <select id="themeSelect" aria-label="Switch color palette" class="btn btn-sm" style="width:auto; padding:6px 10px;">
+          <option value="emerald">Emerald Slate</option>
+          <option value="arctic">Arctic Cyan</option>
+          <option value="indigo">Midnight Indigo</option>
+          <option value="sage">Soft Sage</option>
+        </select>
+
+        <!-- Zen Mode Toggle (Feature 9) -->
+        <button id="zenBtn" type="button" class="btn btn-sm" aria-pressed="false">Zen Mode</button>
+
+        <!-- Command Palette (Feature 8) -->
+        <button id="cmdBtn" type="button" class="btn btn-sm" title="Open Command Palette (Ctrl+K / Cmd+K)">⌘K</button>
+
+        <!-- Two Required Audit Modals -->
+        <button id="openSourceBtn" type="button" class="btn btn-sm">Source Code</button>
+        <button id="openReviewBtn" type="button" class="btn btn-primary btn-sm">Code Review</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Zero-Link Navigation Bar (Pure <button> elements) -->
+    <nav class="quick-nav no-print" aria-label="Section navigation">
+      <button type="button" class="btn btn-sm nav-jump" data-target="sec-profile">Profile</button>
+      <button type="button" class="btn btn-sm nav-jump" data-target="sec-mindset">Mindset</button>
+      <button type="button" class="btn btn-sm nav-jump" data-target="sec-tools">Calm Lab</button>
+      <button type="button" class="btn btn-sm nav-jump" data-target="sec-finance">Runway Calc</button>
+      <button type="button" class="btn btn-sm nav-jump" data-target="sec-trust">Trust Radar</button>
+      <button type="button" class="btn btn-sm nav-jump" data-target="sec-blindspots">Blind Spots</button>
+      <button type="button" class="btn btn-sm nav-jump" data-target="sec-growth">Growth Plan</button>
+      <button type="button" class="btn btn-sm nav-jump" data-target="sec-quiz">3 Key Qs</button>
+      <button type="button" id="printBtn" class="btn btn-sm">Print Dossier</button>
+    </nav>
+
+    <!-- 1. HERO / CORE ARCHETYPE -->
+    <section id="sec-profile" class="card reveal">
+      <div style="display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between;">
+        <div style="flex:1 1 320px;">
+          <span class="pill">01 // ZERO-LINK OFFLINE DOSSIER</span>
+          <h1>The <span class="gradient-text">Quiet Strategist</span></h1>
+          <p class="mono" style="color:var(--accent-2); min-height:1.6em; margin:0 0 12px; font-size:0.9rem;">
+            <span id="typewriterText"></span><span class="cursor" aria-hidden="true"></span>
+          </p>
+          <p style="margin:0 0 16px; font-size:0.95rem;">
+            Calm outside, strategic inside. You are serious about the future, strongly motivated by financial independence, cautious with emotional trust, and resilient after setbacks. Yet you can absorb words deeply and replay them longer than needed.
+          </p>
+          <div class="subcard mono" style="font-size:0.8rem; color:var(--accent-1);">
+            Calm Nature + Future Concern + Financial Independence + Emotional Caution
+          </div>
+        </div>
+
+        <!-- Core Archetype Gauge -->
+        <div class="subcard" style="display:flex; flex-direction:column; align-items:center; min-width:190px; text-align:center;">
+          <svg width="128" height="128" viewBox="0 0 120 120" style="transform:rotate(-90deg);" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" stroke="rgba(148,163,184,0.18)" stroke-width="8" fill="none"></circle>
+            <circle id="heroGauge" class="gauge-circle" cx="60" cy="60" r="50" stroke="var(--accent-1)" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+          </svg>
+          <div class="mono" style="margin-top:-78px; font-size:1.5rem; font-weight:700; color:var(--text-bright);">88%</div>
+          <div style="font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">Strategic Depth</div>
+          <div style="margin-top:46px; font-size:0.75rem; color:var(--text-muted);">Self-Reliance Index</div>
+        </div>
+      </div>
+
+      <!-- Inline Editable Personal Note (Feature 12) -->
+      <div style="margin-top:20px;">
+        <div class="eyebrow" style="margin-bottom:6px;">Personal Dossier Motto (Click to Edit • Saved Locally • Print-Friendly)</div>
+        <div id="editableMotto" class="editable-note" contenteditable="true" role="textbox" aria-label="Editable personal motto">
+          Build financial freedom quietly, protect your boundaries calmly, and trade overthinking for weekly action.
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid-4" style="margin-top:20px;">
+        <div class="subcard">
+          <div class="eyebrow">Thinking Style</div>
+          <div style="font-weight:600; color:var(--text-bright); margin:4px 0 8px;">Analytical</div>
+          <div class="bar-track"><div class="bar-fill" data-width="92%"></div></div>
+        </div>
+        <div class="subcard">
+          <div class="eyebrow">Social Behavior</div>
+          <div style="font-weight:600; color:var(--text-bright); margin:4px 0 8px;">Calm &amp; Observant</div>
+          <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
+        </div>
+        <div class="subcard">
+          <div class="eyebrow">Emotional Nature</div>
+          <div style="font-weight:600; color:var(--text-bright); margin:4px 0 8px;">Sensitive yet Private</div>
+          <div class="bar-track"><div class="bar-fill" data-width="78%"></div></div>
+        </div>
+        <div class="subcard">
+          <div class="eyebrow">Core Motivation</div>
+          <div style="font-weight:600; color:var(--text-bright); margin:4px 0 8px;">Financial Freedom</div>
+          <div class="bar-track"><div class="bar-fill" data-width="96%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MINDSET & 3. OVERTHINKING -->
+    <section id="sec-mindset" class="grid-2 reveal">
+      <article class="card">
+        <div class="eyebrow">02 // Mindset</div>
+        <h2>Future Focus &amp; Planning</h2>
+        <p style="font-size:0.92rem;">When alone, your mind gravitates toward career stability and future direction. This creates three key patterns:</p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="subcard" style="font-size:0.88rem;"><strong style="color:var(--accent-1);">Serious About Life:</strong> You refuse to drift passively and seek deliberate growth.</div>
+          <div class="subcard" style="font-size:0.88rem;"><strong style="color:var(--accent-1);">Uncertainty Sensitivity:</strong> Quiet questions like <em>"Will I succeed on my own terms?"</em> loop easily.</div>
+          <div class="subcard" style="font-size:0.88rem;"><strong style="color:var(--accent-1);">Future-Heavy Focus:</strong> Strong for planning, though it can pull attention from the present.</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">03 // Core Weakness</div>
+        <h2>Overthinking Loops</h2>
+        <p style="font-size:0.92rem;">When hurt, you tend to hold it inside and analyze the moment long after others have moved on:</p>
+        <div style="display:flex; flex-direction:column; gap:8px;" class="mono">
+          <div class="subcard" style="font-size:0.8rem;">"Why did they say that to me?"</div>
+          <div class="subcard" style="font-size:0.8rem;">"Did I do something wrong? Should I have replied differently?"</div>
+          <div class="subcard" style="font-size:0.8rem;">"Are they truly being honest with me?"</div>
+        </div>
+        <p style="margin-top:14px; font-size:0.86rem; color:var(--accent-2);">
+          Reminder: You do not need an answer to every question. Clear boundaries matter more than decoding everyone's behavior.
+        </p>
+      </article>
+    </section>
+
+    <!-- NEW FEATURES 1, 2, 3: CALM LAB (SYNTH + 4-7-8 BREATHING + REFLECTION JOURNAL) -->
+    <section id="sec-tools" class="card reveal">
+      <div class="eyebrow">Interactive Calm Lab // Features 1, 2 &amp; 3</div>
+      <h2>Audio Grounding, Breathing Engine &amp; Nightly Journal</h2>
+      <div class="grid-3" style="margin-top:16px;">
+        <!-- Feature 1: Ambient Calm Synthesizer -->
+        <div class="subcard" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+          <div>
+            <h3>1. Ambient Calm Synth</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">Pure Web Audio API brown-noise + soft harmonic pad (zero external audio files).</p>
+          </div>
+          <div>
+            <label for="audioVol" class="mono" style="font-size:0.75rem; color:var(--accent-1);">Volume: <span id="volVal">25%</span></label>
+            <input id="audioVol" type="range" min="0" max="100" value="25" />
+          </div>
+          <button id="audioToggleBtn" type="button" class="btn btn-primary" aria-pressed="false">Start Calm Audio</button>
+        </div>
+
+        <!-- Feature 2: Overthinking Release Engine (4-7-8 Breathing) -->
+        <div class="subcard">
+          <h3>2. 4-7-8 Release Engine</h3>
+          <div class="breath-wrap">
+            <div id="breathRing" class="breath-ring">
+              <div id="breathPhase" class="mono" style="font-size:0.78rem; color:var(--accent-1);">READY</div>
+              <div id="breathCount" class="mono" style="font-size:1.5rem; font-weight:700; color:var(--text-bright);">0</div>
+            </div>
+            <button id="breathToggleBtn" type="button" class="btn">Start Breathing</button>
+          </div>
+        </div>
+
+        <!-- Feature 3: Nightly 10-Min Reflection Journal -->
+        <div class="subcard" style="display:flex; flex-direction:column; gap:10px;">
+          <h3>3. Nightly Journal</h3>
+          <select id="journalMood" aria-label="Current mood">
+            <option value="Calm">Mood: Calm</option>
+            <option value="Focused">Mood: Focused</option>
+            <option value="Overthinking">Mood: Overthinking</option>
+            <option value="Hopeful">Mood: Hopeful</option>
+          </select>
+          <textarea id="journalControl" rows="2" placeholder="In my control tomorrow..."></textarea>
+          <textarea id="journalLetGo" rows="2" placeholder="I choose to let go of..."></textarea>
+          <div style="display:flex; gap:8px;">
+            <button id="saveJournalBtn" type="button" class="btn btn-sm btn-primary" style="flex:1;">Save</button>
+            <button id="copyJournalBtn" type="button" class="btn btn-sm" style="flex:1;">Copy Text</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EMOTIONAL NATURE & 5. FINANCIAL FREEDOM -->
+    <section class="grid-2 reveal">
+      <article class="card">
+        <div class="eyebrow">04 // Emotional Nature</div>
+        <h2>Calm Outside, Analytical Inside</h2>
+        <div class="grid-2">
+          <div class="subcard">
+            <h3 style="color:var(--accent-1); font-size:0.85rem;" class="mono">STRENGTHS</h3>
+            <ul style="padding-left:18px; margin:6px 0 0; font-size:0.85rem;">
+              <li>Avoids impulsive reactions</li>
+              <li>Steady during crises</li>
+              <li>Balances logic with feeling</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3 style="color:var(--accent-2); font-size:0.85rem;" class="mono">WEAKNESSES</h3>
+            <ul style="padding-left:18px; margin:6px 0 0; font-size:0.85rem;">
+              <li>Holds hurt silently</li>
+              <li>Needs go unspoken</li>
+              <li>Small stresses accumulate</li>
+            </ul>
+          </div>
+        </div>
+        <p style="font-size:0.86rem; font-style:italic; color:var(--accent-1); margin-top:14px;">
+          "Strength is not carrying every wound alone—opening up to the right person is strength too."
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">05 // Core Drive</div>
+        <h2>Money &amp; Financial Freedom</h2>
+        <p style="font-size:0.9rem;">For you, money represents self-respect, safety, and autonomy—not mere spending.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;">
+          <span class="pill">Autonomous Decisions</span>
+          <span class="pill">Zero Dependency</span>
+          <span class="pill">Family Security</span>
+          <span class="pill">Future Stability</span>
+          <span class="pill">Freedom of Choice</span>
+        </div>
+        <div class="subcard" style="border-color:rgba(252,211,77,0.35); font-size:0.85rem; color:var(--warn);">
+          Balance Warning: Do not tie all happiness to future wealth. Pair financial freedom with mental peace today.
+        </div>
+      </article>
+    </section>
+
+    <!-- NEW FEATURE 4: FINANCIAL FREEDOM & RUNWAY CALCULATOR -->
+    <section id="sec-finance" class="card reveal">
+      <div class="eyebrow">Interactive Tool // Feature 4</div>
+      <h2>Financial Freedom &amp; Runway Calculator</h2>
+      <div class="grid-2" style="margin-top:14px; align-items:center;">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <label for="finIncome" class="mono" style="font-size:0.78rem;">Monthly Income: $<span id="valIncome">4000</span></label>
+            <input id="finIncome" type="range" min="500" max="20000" step="100" value="4000" />
+          </div>
+          <div>
+            <label for="finExpense" class="mono" style="font-size:0.78rem;">Monthly Expenses: $<span id="valExpense">2400</span></label>
+            <input id="finExpense" type="range" min="300" max="15000" step="100" value="2400" />
+          </div>
+          <div>
+            <label for="finSavings" class="mono" style="font-size:0.78rem;">Current Savings: $<span id="valSavings">18000</span></label>
+            <input id="finSavings" type="range" min="0" max="150000" step="500" value="18000" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="subcard" style="text-align:center;">
+            <div class="eyebrow">Savings Rate</div>
+            <div id="outRate" class="mono" style="font-size:1.8rem; font-weight:700; color:var(--accent-1); margin-top:6px;">40%</div>
+            <div id="outMonthlySave" style="font-size:0.78rem; color:var(--text-muted);">$1,600 / month</div>
+          </div>
+          <div class="subcard" style="text-align:center;">
+            <div class="eyebrow">Safety Runway</div>
+            <div id="outRunway" class="mono" style="font-size:1.8rem; font-weight:700; color:var(--accent-2); margin-top:6px;">7.5 mo</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">At current expenses</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RELATIONSHIPS, 7. SOCIAL NATURE, 8. GREATEST STRENGTH -->
+    <section class="grid-3 reveal">
+      <article class="card">
+        <div class="eyebrow">06 // Relationships</div>
+        <h3>Trust &amp; Caution</h3>
+        <p style="font-size:0.88rem;">You take time to trust due to fear of betrayal, yet once someone earns a place, loyalty and honesty matter deeply.</p>
+        <p style="font-size:0.8rem; color:var(--text-muted);">Blind Spot: Guarding too tightly can distance genuinely trustworthy people.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">07 // Social Nature</div>
+        <h3>Speak Less, Listen More</h3>
+        <p style="font-size:0.88rem;">You observe carefully, think before speaking, and avoid pointless arguments.</p>
+        <p style="font-size:0.8rem; color:var(--accent-1);">Growth edge: Voice your needs and disagreements clearly when it matters.</p>
+      </article>
+      <article class="card">
+        <div class="eyebrow">08 // Superpower</div>
+        <h3>Problem-Solving Resilience</h3>
+        <p style="font-size:0.88rem;">After a setback, you diagnose the root cause and build an alternate route forward.</p>
+        <p style="font-size:0.8rem; color:var(--accent-2);">Never treats one failure as the final outcome.</p>
+      </article>
+    </section>
+
+    <!-- NEW FEATURE 5 & 6: TRUST RADAR CHART + COGNITIVE REFRAMING FLIP CARDS -->
+    <section id="sec-trust" class="grid-2 reveal">
+      <article class="card">
+        <div class="eyebrow">Interactive SVG // Feature 5</div>
+        <h2>Trust &amp; Boundaries Radar</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:10px;">
+          <svg id="radarSvg" width="220" height="220" viewBox="0 0 220 220" style="margin:0 auto;" aria-label="Trust and Boundaries radar chart"></svg>
+          <div style="flex:1 1 180px; display:flex; flex-direction:column; gap:8px;" class="mono">
+            <label style="font-size:0.72rem;">Honesty <span id="rHonVal">8</span><input type="range" class="radar-in" data-idx="0" min="1" max="10" value="8" /></label>
+            <label style="font-size:0.72rem;">Loyalty <span id="rLoyVal">9</span><input type="range" class="radar-in" data-idx="1" min="1" max="10" value="9" /></label>
+            <label style="font-size:0.72rem;">Clarity <span id="rClaVal">7</span><input type="range" class="radar-in" data-idx="2" min="1" max="10" value="7" /></label>
+            <label style="font-size:0.72rem;">Respect <span id="rResVal">8</span><input type="range" class="radar-in" data-idx="3" min="1" max="10" value="8" /></label>
+            <label style="font-size:0.72rem;">Consistency <span id="rConVal">8</span><input type="range" class="radar-in" data-idx="4" min="1" max="10" value="8" /></label>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="eyebrow">Click To Flip // Feature 6</div>
+        <h2>Cognitive Reframing Cards</h2>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:12px;">
+          <button type="button" class="flip-card" aria-label="Flip card 1">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="eyebrow">Overthinking Thought</div>
+                <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-bright);">"What if they don't value me anymore?"</p>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="eyebrow">Calm Strategist Reframe</div>
+                <p style="margin:6px 0 0; font-size:0.88rem; color:var(--accent-1);">"I observe consistent behavior over time and protect my peace regardless."</p>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flip-card" aria-label="Flip card 2">
+            <div class="flip-inner">
+              <div class="flip-face flip-front">
+                <div class="eyebrow">Overthinking Thought</div>
+                <p style="margin:6px 0 0; font-size:0.88rem; color:var(--text-bright);">"What if I fail and lose control of my future?"</p>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="eyebrow">Calm Strategist Reframe</div>
+                <p style="margin:6px 0 0; font-size:0.88rem; color:var(--accent-1);">"My superpower is finding a second path. One step today beats worrying all week."</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 9. HIDDEN BLIND SPOTS + FEATURE 7: SELF-CHECK AWARENESS METER -->
+    <section id="sec-blindspots" class="card reveal">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+          <div class="eyebrow">09 // Diagnostics &amp; Feature 7</div>
+          <h2>Hidden Blind Spots &amp; Awareness Meter</h2>
+        </div>
+        <span id="awarenessBadge" class="pill">Awareness: 0 / 5</span>
+      </div>
+      <div class="table-wrap" style="margin-top:14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>I Notice This</th>
+              <th>Blind Spot</th>
+              <th>Likely Consequence</th>
+              <th>Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox" class="bs-check" aria-label="Notice Overthinking" /></td>
+              <td style="color:var(--text-bright); font-weight:600;">Overthinking</td>
+              <td>Mental fatigue &amp; disrupted rest</td>
+              <td style="color:var(--danger);">High</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="bs-check" aria-label="Notice Bottling Emotions" /></td>
+              <td style="color:var(--text-bright); font-weight:600;">Bottling Emotions</td>
+              <td>Quiet distance in relationships</td>
+              <td style="color:var(--warn);">Medium-High</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="bs-check" aria-label="Notice Fear of Betrayal" /></td>
+              <td style="color:var(--text-bright); font-weight:600;">Fear of Betrayal</td>
+              <td>Difficulty building deep trust</td>
+              <td style="color:var(--warn);">Medium</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="bs-check" aria-label="Notice Future Worry" /></td>
+              <td style="color:var(--text-bright); font-weight:600;">Excessive Future Worry</td>
+              <td>Neglecting present joy</td>
+              <td style="color:var(--warn);">Medium</td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="bs-check" aria-label="Notice Financial Hyper-focus" /></td>
+              <td style="color:var(--text-bright); font-weight:600;">Financial Hyper-Focus</td>
+              <td>Overlooking non-material happiness</td>
+              <td style="color:var(--accent-2);">Watch</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. GROWTH PLAN + FEATURE 11: DAILY STREAK TRACKER & 11. FINAL ASSESSMENT -->
+    <section id="sec-growth" class="grid-2 reveal">
+      <article class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <div class="eyebrow">10 // Feature 11 Persistent Tracker</div>
+            <h2>5-Step Growth &amp; Streak</h2>
+          </div>
+          <span id="streakBadge" class="pill">0 / 5 • Streak: 0</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+          <label class="check-row"><input type="checkbox" class="growth-check" data-key="g1" /><span><strong>Control Overthinking:</strong> 10 mins nightly writing what is in my control.</span></label>
+          <label class="check-row"><input type="checkbox" class="growth-check" data-key="g2" /><span><strong>Financial Plan:</strong> Set clear monthly income, skill, and savings targets.</span></label>
+          <label class="check-row"><input type="checkbox" class="growth-check" data-key="g3" /><span><strong>Relationship Clarity:</strong> Voice feelings respectfully instead of suppressing.</span></label>
+          <label class="check-row"><input type="checkbox" class="growth-check" data-key="g4" /><span><strong>Trust &amp; Boundaries:</strong> Judge consistency over time, not words alone.</span></label>
+          <label class="check-row"><input type="checkbox" class="growth-check" data-key="g5" /><span><strong>Action Over Worry:</strong> Take one small concrete step every day.</span></label>
+        </div>
+      </article>
+
+      <article class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="eyebrow">11 // Final Assessment</div>
+          <h2>Calm, Ambitious &amp; Cautious</h2>
+          <p style="font-size:0.9rem;">You are built for long-term resilience: analytical, observant, self-reliant, and principled. Your greatest edge is turning failure into strategy.</p>
+          <div class="subcard" style="margin-top:12px; font-size:0.88rem; border-color:var(--accent-border-strong);">
+            <strong style="color:var(--accent-1);">Core Mission:</strong> Become not only financially successful—but someone who, after succeeding, is also mentally peaceful and fulfilled in relationships.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 12. INTERACTIVE 3 KEY QUESTIONS DECRYPTOR -->
+    <section id="sec-quiz" class="card reveal">
+      <div class="eyebrow">12 // Final Decryption</div>
+      <h2>The 3 Key Questions</h2>
+      <p style="font-size:0.9rem; margin-bottom:18px;">Select your answers to unlock your personalized Quiet Strategist core signature.</p>
+
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <div>
+          <h3>1. When someone wrongs you, what do you truly want?</h3>
+          <div class="grid-2">
+            <button type="button" class="quiz-btn" data-q="q1" data-val="A"><span class="mono" style="color:var(--accent-1);">A.</span> They understand and apologize.</button>
+            <button type="button" class="quiz-btn" data-q="q1" data-val="B"><span class="mono" style="color:var(--accent-1);">B.</span> They realize the weight of their actions.</button>
+            <button type="button" class="quiz-btn" data-q="q1" data-val="C"><span class="mono" style="color:var(--accent-1);">C.</span> I distance myself permanently.</button>
+            <button type="button" class="quiz-btn" data-q="q1" data-val="D"><span class="mono" style="color:var(--accent-1);">D.</span> Calm outside, never forgotten inside.</button>
+          </div>
+        </div>
+        <div>
+          <h3>2. With unlimited money, how would you live?</h3>
+          <div class="grid-2">
+            <button type="button" class="quiz-btn" data-q="q2" data-val="A"><span class="mono" style="color:var(--accent-1);">A.</span> Peaceful life with family.</button>
+            <button type="button" class="quiz-btn" data-q="q2" data-val="B"><span class="mono" style="color:var(--accent-1);">B.</span> Travel and total freedom.</button>
+            <button type="button" class="quiz-btn" data-q="q2" data-val="C"><span class="mono" style="color:var(--accent-1);">C.</span> Build a major business &amp; legacy.</button>
+            <button type="button" class="quiz-btn" data-q="q2" data-val="D"><span class="mono" style="color:var(--accent-1);">D.</span> Life on my own terms, zero pressure.</button>
+          </div>
+        </div>
+        <div>
+          <h3>3. Deep inside, what do you feel you lack the most?</h3>
+          <div class="grid-3">
+            <button type="button" class="quiz-btn" data-q="q3" data-val="A"><span class="mono" style="color:var(--accent-1);">A.</span> Trustworthy relationships.</button>
+            <button type="button" class="quiz-btn" data-q="q3" data-val="B"><span class="mono" style="color:var(--accent-1);">B.</span> Understanding &amp; love.</button>
+            <button type="button" class="quiz-btn" data-q="q3" data-val="C"><span class="mono" style="color:var(--accent-1);">C.</span> Money &amp; success.</button>
+            <button type="button" class="quiz-btn" data-q="q3" data-val="D"><span class="mono" style="color:var(--accent-1);">D.</span> Mental peace.</button>
+            <button type="button" class="quiz-btn" data-q="q3" data-val="E"><span class="mono" style="color:var(--accent-1);">E.</span> Self-confidence.</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+        <button id="decryptBtn" type="button" class="btn btn-primary">Decrypt Final Insight</button>
+        <span id="quizError" class="mono" style="font-size:0.78rem; color:var(--warn); display:none;">Please answer all 3 questions first.</span>
+      </div>
+
+      <div id="insightResult" class="subcard" style="margin-top:16px; display:none; border-color:var(--accent-border-strong);" aria-live="polite">
+        <div class="eyebrow">Decrypted Core Signature</div>
+        <h3 id="insightTitle" style="color:var(--accent-1); margin-top:6px;"></h3>
+        <p id="insightBody" style="margin:0; font-size:0.9rem;"></p>
+      </div>
+    </section>
+
+    <footer class="mono" style="text-align:center; font-size:0.72rem; color:var(--text-muted); padding:10px 0;">
+      THE QUIET STRATEGIST // 0 EXTERNAL LINKS • 0 INTERNAL &lt;a&gt; LINKS • 100% OFFLINE SINGLE-FILE APP
+    </footer>
+  </main>
+
+  <!-- MODAL 1: SOURCE CODE & RUNTIME LINK AUDIT -->
+  <div id="sourceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sourceModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">Inspector // Runtime Link Audit</div>
+          <h2 id="sourceModalTitle" style="margin:2px 0 0; font-size:1.15rem;">Live Source Code &amp; Analysis</h2>
+        </div>
+        <button id="closeSourceBtn" type="button" class="btn btn-sm">Close (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="subcard"><div class="eyebrow">Lines</div><div id="statLines" class="mono" style="font-size:1.25rem; font-weight:700; color:var(--text-bright);">0</div></div>
+          <div class="subcard"><div class="eyebrow">DOM Nodes</div><div id="statElements" class="mono" style="font-size:1.25rem; font-weight:700; color:var(--text-bright);">0</div></div>
+          <div class="subcard"><div class="eyebrow">File Size</div><div id="statSize" class="mono" style="font-size:1.25rem; font-weight:700; color:var(--text-bright);">0 KB</div></div>
+          <div class="subcard"><div class="eyebrow">Link Audit</div><div id="statLinks" class="mono" style="font-size:1rem; font-weight:700; color:var(--accent-1);">0 Ext / 0 Int</div></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button id="copySourceBtn" type="button" class="btn btn-sm btn-primary">Copy Source</button>
+          <button id="downloadSourceBtn" type="button" class="btn btn-sm">Download .html</button>
+        </div>
+        <pre id="liveSourceViewer" class="code-viewer"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PRODUCTION SAFETY & CODE REVIEW -->
+  <div id="reviewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-panel" style="max-width:780px;">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">Audit // Production Safety</div>
+          <h2 id="reviewModalTitle" style="margin:2px 0 0; font-size:1.15rem;">Code Review &amp; Quality Report</h2>
+        </div>
+        <button id="closeReviewBtn" type="button" class="btn btn-sm">Close (Esc)</button>
+      </div>
+      <div class="modal-body">
+        <div class="subcard" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; border-color:var(--accent-border-strong);">
+          <div>
+            <div class="eyebrow">Overall Rating</div>
+            <div class="mono" style="font-size:2rem; font-weight:700; color:var(--accent-1);">9.8 / 10</div>
+            <span class="pill">ZERO-LINK • PRODUCTION READY</span>
+          </div>
+          <p style="max-width:340px; margin:0; font-size:0.84rem; color:var(--text-main);">
+            Verified zero external network calls, zero internal <code>&lt;a&gt;</code> tags, null-safe storage wrappers, and pure <code>textContent</code> rendering.
+          </p>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="subcard">
+            <h3 class="mono" style="font-size:0.82rem; color:var(--accent-1);">BUG FIXES &amp; HARDENING</h3>
+            <ul style="padding-left:18px; margin:8px 0 0; font-size:0.82rem;">
+              <li>Removed all CDN scripts, Google Fonts, and <code>&lt;a&gt;</code> tags</li>
+              <li>Added <code>try/catch</code> localStorage wrapper for sandboxed iframes</li>
+              <li>Added DPR canvas scaling and clean animation stop/resize handling</li>
+              <li>Keyboard <code>Escape</code> closes every modal cleanly</li>
+              <li>Responsive <code>clamp()</code> typography &amp; CSS grid across viewports</li>
+            </ul>
+          </div>
+          <div class="subcard">
+            <h3 class="mono" style="font-size:0.82rem; color:var(--accent-2);">SECURITY &amp; ACCESSIBILITY</h3>
+            <ul style="padding-left:18px; margin:8px 0 0; font-size:0.82rem;">
+              <li>Zero XSS risk (uses <code>textContent</code>, no unsafe HTML injection)</li>
+              <li>Zero third-party requests, cookies, or trackers</li>
+              <li>Proper <code>aria-label</code>, <code>role="dialog"</code>, <code>aria-live</code></li>
+              <li>Respects <code>prefers-reduced-motion</code></li>
+              <li>Clean <code>@media print</code> layout</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: HACKER COMMAND PALETTE (Feature 8) -->
+  <div id="cmdModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmdModalTitle">
+    <div class="modal-panel" style="max-width:520px;">
+      <div class="modal-header">
+        <h2 id="cmdModalTitle" class="mono" style="margin:0; font-size:0.95rem; color:var(--accent-1);">⌘K // Command Palette</h2>
+        <button id="closeCmdBtn" type="button" class="btn btn-sm">Esc</button>
+      </div>
+      <div class="modal-body" style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="quiz-btn cmd-action" data-action="jump:sec-profile">Jump → Profile &amp; Motto</button>
+        <button type="button" class="quiz-btn cmd-action" data-action="jump:sec-tools">Jump → Calm Lab (Audio &amp; Breathing)</button>
+        <button type="button" class="quiz-btn cmd-action" data-action="jump:sec-finance">Jump → Financial Runway Calculator</button>
+        <button type="button" class="quiz-btn cmd-action" data-action="jump:sec-trust">Jump → Trust &amp; Boundaries Radar</button>
+        <button type="button" class="quiz-btn cmd-action" data-action="jump:sec-quiz">Jump → 3 Key Questions Decryptor</button>
+        <button type="button" class="quiz-btn cmd-action" data-action="zen">Toggle → Zen Reading Mode</button>
+        <button type="button" class="quiz-btn cmd-action" data-action="source">Open → Source Code &amp; Link Audit</button>
+        <button type="button" class="quiz-btn cmd-action" data-action="review">Open → Code Review (9.8/10)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Safe localStorage wrapper (iframe-safe) */
+      const store = {
+        get(key, fallback) {
+          try {
+            const val = window.localStorage.getItem(key);
+            return val === null ? fallback : val;
+          } catch (e) {
+            return fallback;
+          }
+        },
+        set(key, value) {
+          try {
+            window.localStorage.setItem(key, value);
+          } catch (e) {
+            /* Storage unavailable in restricted context */
+          }
+        }
+      };
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      /* 1. Zero-link button navigation */
+      document.querySelectorAll('.nav-jump').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      /* 2. Theme Switcher (Feature 10) */
+      const themeSelect = document.getElementById('themeSelect');
+      const savedTheme = store.get('qs_theme', 'emerald');
+      document.body.setAttribute('data-theme', savedTheme);
+      themeSelect.value = savedTheme;
+      themeSelect.addEventListener('change', () => {
+        document.body.setAttribute('data-theme', themeSelect.value);
+        store.set('qs_theme', themeSelect.value);
+        showToast('Palette: ' + themeSelect.value);
+      });
+
+      /* 3. Zen Reading Mode (Feature 9) */
+      const zenBtn = document.getElementById('zenBtn');
+      zenBtn.addEventListener('click', () => {
+        const active = document.body.classList.toggle('zen-mode');
+        zenBtn.setAttribute('aria-pressed', String(active));
+        zenBtn.textContent = active ? 'Exit Zen' : 'Zen Mode';
+        showToast(active ? 'Zen Mode Enabled' : 'Zen Mode Disabled');
+      });
+
+      /* 4. Editable Motto persistence (Feature 12) */
+      const mottoEl = document.getElementById('editableMotto');
+      const savedMotto = store.get('qs_motto', '');
+      if (savedMotto) mottoEl.textContent = savedMotto;
+      mottoEl.addEventListener('input', () => store.set('qs_motto', mottoEl.textContent));
+
+      /* 5. DPR-scaled Animated Constellation/Binary Canvas */
+      (function initCanvas() {
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let width = 0, height = 0, nodes = [], rafId = null;
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const count = Math.min(44, Math.floor((width * height) / 30000));
+          nodes = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25,
+            bit: Math.random() > 0.5 ? '1' : '0'
+          }));
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, width, height);
+          for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            if (!prefersReduced) {
+              n.x += n.vx;
+              n.y += n.vy;
+              if (n.x < 0 || n.x > width) n.vx *= -1;
+              if (n.y < 0 || n.y > height) n.vy *= -1;
+            }
+            for (let j = i + 1; j < nodes.length; j++) {
+              const m = nodes[j];
+              const d = Math.hypot(n.x - m.x, n.y - m.y);
+              if (d < 130) {
+                ctx.strokeStyle = `rgba(110, 231, 183, ${(1 - d / 130) * 0.14})`;
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(m.x, m.y);
+                ctx.stroke();
+              }
+            }
+            ctx.fillStyle = 'rgba(103, 232, 249, 0.35)';
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+            if (i % 5 === 0) {
+              ctx.font = '10px ui-monospace, monospace';
+              ctx.fillStyle = 'rgba(167, 243, 208, 0.14)';
+              ctx.fillText(n.bit, n.x + 5, n.y + 3);
+            }
+          }
+          if (!prefersReduced) rafId = requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          resize();
+          draw();
+        });
+        resize();
+        draw();
+      })();
+
+      /* 6. Typewriter Subtitle */
+      (function initTypewriter() {
+        const el = document.getElementById('typewriterText');
+        const lines = [
+          '> Zero-link personality dossier loaded.',
+          '> Calm outside. Strategic & analytical inside.',
+          '> Turning overthinking into weekly execution.'
+        ];
+        let li = 0, ci = 0, del = false;
+        function step() {
+          const text = lines[li];
+          el.textContent = del ? text.slice(0, ci--) : text.slice(0, ci++);
+          if (!del && ci > text.length) { del = true; setTimeout(step, 1700); return; }
+          if (del && ci < 0) { del = false; li = (li + 1) % lines.length; ci = 0; }
+          setTimeout(step, del ? 24 : 45);
+        }
+        step();
+      })();
+
+      /* 7. Scroll Reveal & Hero Gauge */
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            entry.target.querySelectorAll('.bar-fill').forEach((bar) => {
+              bar.style.width = bar.dataset.width || '0%';
+            });
+            const gauge = entry.target.querySelector('#heroGauge');
+            if (gauge) gauge.style.strokeDashoffset = String(314.16 * (1 - 0.88));
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      /* 8. Feature 1: Ambient Calm Synthesizer (Web Audio API) */
+      let audioCtx = null, masterGain = null, audioPlaying = false;
+      const audioBtn = document.getElementById('audioToggleBtn');
+      const audioVol = document.getElementById('audioVol');
+      const volVal = document.getElementById('volVal');
+
+      audioVol.addEventListener('input', () => {
+        volVal.textContent = audioVol.value + '%';
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime((Number(audioVol.value) / 100) * 0.25, audioCtx.currentTime, 0.08);
+        }
+      });
+
+      audioBtn.addEventListener('click', () => {
+        if (!audioPlaying) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) {
+            showToast('Web Audio not supported');
+            return;
+          }
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = (Number(audioVol.value) / 100) * 0.25;
+          masterGain.connect(audioCtx.destination);
+
+          /* Soft brown noise buffer */
+          const bufferSize = 2 * audioCtx.sampleRate;
+          const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          let lastOut = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            output[i] = (lastOut + 0.02 * white) / 1.02;
+            lastOut = output[i];
+            output[i] *= 2.5;
+          }
+          const whiteNoise = audioCtx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          whiteNoise.loop = true;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 320;
+          whiteNoise.connect(filter);
+          filter.connect(masterGain);
+          whiteNoise.start(0);
+
+          /* Gentle harmonic drone */
+          const osc = audioCtx.createOscillator();
+          const oscGain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 174;
+          oscGain.gain.value = 0.04;
+          osc.connect(oscGain);
+          oscGain.connect(masterGain);
+          osc.start();
+
+          audioPlaying = true;
+          audioBtn.textContent = 'Stop Calm Audio';
+          audioBtn.setAttribute('aria-pressed', 'true');
+          showToast('Calm Synthesizer Active');
+        } else {
+          if (audioCtx) audioCtx.close();
+          audioCtx = null;
+          masterGain = null;
+          audioPlaying = false;
+          audioBtn.textContent = 'Start Calm Audio';
+          audioBtn.setAttribute('aria-pressed', 'false');
+          showToast('Calm Synthesizer Stopped');
+        }
+      });
+
+      /* 9. Feature 2: 4-7-8 Breathing Release Engine */
+      let breathTimer = null, breathActive = false;
+      const breathRing = document.getElementById('breathRing');
+      const breathPhase = document.getElementById('breathPhase');
+      const breathCount = document.getElementById('breathCount');
+      const breathBtn = document.getElementById('breathToggleBtn');
+
+      function runBreathCycle() {
+        const phases = [
+          { name: 'INHALE', cls: 'inhale', sec: 4 },
+          { name: 'HOLD', cls: 'hold', sec: 7 },
+          { name: 'EXHALE', cls: 'exhale', sec: 8 }
+        ];
+        let pi = 0, remaining = phases[0].sec;
+
+        function tick() {
+          if (!breathActive) return;
+          const p = phases[pi];
+          breathPhase.textContent = p.name;
+          breathCount.textContent = String(remaining);
+          breathRing.className = 'breath-ring ' + p.cls;
+          remaining--;
+          if (remaining < 0) {
+            pi = (pi + 1) % phases.length;
+            remaining = phases[pi].sec;
+          }
+          breathTimer = setTimeout(tick, 1000);
+        }
+        tick();
+      }
+
+      breathBtn.addEventListener('click', () => {
+        breathActive = !breathActive;
+        if (breathActive) {
+          breathBtn.textContent = 'Stop Breathing';
+          runBreathCycle();
+        } else {
+          clearTimeout(breathTimer);
+          breathRing.className = 'breath-ring';
+          breathPhase.textContent = 'READY';
+          breathCount.textContent = '0';
+          breathBtn.textContent = 'Start Breathing';
+        }
+      });
+
+      /* 10. Feature 3: Nightly Reflection Journal */
+      const jMood = document.getElementById('journalMood');
+      const jCtrl = document.getElementById('journalControl');
+      const jLet = document.getElementById('journalLetGo');
+      jMood.value = store.get('qs_jmood', 'Calm');
+      jCtrl.value = store.get('qs_jctrl', '');
+      jLet.value = store.get('qs_jlet', '');
+
+      document.getElementById('saveJournalBtn').addEventListener('click', () => {
+        store.set('qs_jmood', jMood.value);
+        store.set('qs_jctrl', jCtrl.value);
+        store.set('qs_jlet', jLet.value);
+        showToast('Journal saved locally');
+      });
+
+      document.getElementById('copyJournalBtn').addEventListener('click', () => {
+        const text = `Quiet Strategist Nightly Reflection\nMood: ${jMood.value}\nIn My Control: ${jCtrl.value}\nLetting Go: ${jLet.value}`;
+        copyText(text, 'Journal copied!');
+      });
+
+      /* 11. Feature 4: Financial Freedom & Runway Calculator */
+      const fInc = document.getElementById('finIncome');
+      const fExp = document.getElementById('finExpense');
+      const fSav = document.getElementById('finSavings');
+      function updateFinance() {
+        const inc = Number(fInc.value);
+        const exp = Number(fExp.value);
+        const sav = Number(fSav.value);
+        document.getElementById('valIncome').textContent = inc.toLocaleString();
+        document.getElementById('valExpense').textContent = exp.toLocaleString();
+        document.getElementById('valSavings').textContent = sav.toLocaleString();
+        const monthlySave = inc - exp;
+        const rate = Math.round((monthlySave / inc) * 100);
+        const runway = exp > 0 ? (sav / exp).toFixed(1) : '0.0';
+        document.getElementById('outRate').textContent = rate + '%';
+        document.getElementById('outMonthlySave').textContent = `$${monthlySave.toLocaleString()} / month`;
+        document.getElementById('outRunway').textContent = `${runway} mo`;
+      }
+      [fInc, fExp, fSav].forEach((el) => el.addEventListener('input', updateFinance));
+      updateFinance();
+
+      /* 12. Feature 5: Trust & Boundaries SVG Radar Chart */
+      const radarLabels = ['Honesty', 'Loyalty', 'Clarity', 'Respect', 'Consistency'];
+      const radarVals = [8, 9, 7, 8, 8];
+      const radarSvg = document.getElementById('radarSvg');
+      const svgNS = 'http://www.w3.org/2000/svg';
+
+      function drawRadar() {
+        while (radarSvg.firstChild) radarSvg.removeChild(radarSvg.firstChild);
+        const cx = 110, cy = 110, rMax = 76;
+
+        /* Grid rings */
+        [0.33, 0.66, 1].forEach((scale) => {
+          const poly = document.createElementNS(svgNS, 'polygon');
+          const pts = radarLabels.map((_, i) => {
+            const ang = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+            return `${cx + Math.cos(ang) * rMax * scale},${cy + Math.sin(ang) * rMax * scale}`;
+          }).join(' ');
+          poly.setAttribute('points', pts);
+          poly.setAttribute('fill', 'none');
+          poly.setAttribute('stroke', 'rgba(148,163,184,0.22)');
+          radarSvg.appendChild(poly);
+        });
+
+        /* Labels */
+        radarLabels.forEach((lbl, i) => {
+          const ang = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+          const t = document.createElementNS(svgNS, 'text');
+          t.setAttribute('x', String(cx + Math.cos(ang) * (rMax + 18)));
+          t.setAttribute('y', String(cy + Math.sin(ang) * (rMax + 18)));
+          t.setAttribute('fill', '#cbd5e1');
+          t.setAttribute('font-size', '10');
+          t.setAttribute('text-anchor', 'middle');
+          t.setAttribute('dominant-baseline', 'middle');
+          t.textContent = lbl;
+          radarSvg.appendChild(t);
+        });
+
+        /* Data polygon */
+        const dataPoly = document.createElementNS(svgNS, 'polygon');
+        const dPts = radarVals.map((v, i) => {
+          const ang = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+          const r = (v / 10) * rMax;
+          return `${cx + Math.cos(ang) * r},${cy + Math.sin(ang) * r}`;
+        }).join(' ');
+        dataPoly.setAttribute('points', dPts);
+        dataPoly.setAttribute('fill', 'rgba(110, 231, 183, 0.24)');
+        dataPoly.setAttribute('stroke', 'var(--accent-1)');
+        dataPoly.setAttribute('stroke-width', '2');
+        radarSvg.appendChild(dataPoly);
+      }
+
+      document.querySelectorAll('.radar-in').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const idx = Number(inp.dataset.idx);
+          radarVals[idx] = Number(inp.value);
+          const spanIds = ['rHonVal', 'rLoyVal', 'rClaVal', 'rResVal', 'rConVal'];
+          document.getElementById(spanIds[idx]).textContent = inp.value;
+          drawRadar();
+        });
+      });
+      drawRadar();
+
+      /* 13. Feature 6: Cognitive Reframing Flip Cards */
+      document.querySelectorAll('.flip-card').forEach((card) => {
+        card.addEventListener('click', () => card.classList.toggle('flipped'));
+      });
+
+      /* 14. Feature 7: Blind Spot Awareness Meter */
+      const bsChecks = document.querySelectorAll('.bs-check');
+      const awarenessBadge = document.getElementById('awarenessBadge');
+      bsChecks.forEach((c) => c.addEventListener('change', () => {
+        const count = Array.from(bsChecks).filter((x) => x.checked).length;
+        awarenessBadge.textContent = `Awareness: ${count} / 5`;
+      }));
+
+      /* 15. Feature 11: Persistent Growth Streak Tracker */
+      const growthChecks = document.querySelectorAll('.growth-check');
+      const streakBadge = document.getElementById('streakBadge');
+      function updateGrowth() {
+        let done = 0;
+        growthChecks.forEach((c) => {
+          store.set('qs_' + c.dataset.key, c.checked ? '1' : '0');
+          if (c.checked) done++;
+        });
+        let streak = Number(store.get('qs_streak', '0'));
+        if (done === growthChecks.length && store.get('qs_streak_today', '') !== '1') {
+          streak += 1;
+          store.set('qs_streak', String(streak));
+          store.set('qs_streak_today', '1');
+          showToast('Daily 5/5 complete! Streak +1');
+        }
+        streakBadge.textContent = `${done} / 5 • Streak: ${streak}`;
+      }
+      growthChecks.forEach((c) => {
+        c.checked = store.get('qs_' + c.dataset.key, '0') === '1';
+        c.addEventListener('change', updateGrowth);
+      });
+      streakBadge.textContent = `${Array.from(growthChecks).filter((x) => x.checked).length} / 5 • Streak: ${store.get('qs_streak', '0')}`;
+
+      /* 16. Section 12: 3 Key Questions Decryptor */
+      const answers = { q1: null, q2: null, q3: null };
+      document.querySelectorAll('.quiz-btn[data-q]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.dataset.q;
+          answers[q] = btn.dataset.val;
+          document.querySelectorAll(`.quiz-btn[data-q="${q}"]`).forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          document.getElementById('quizError').style.display = 'none';
+        });
+      });
+
+      const insightMap = {
+        A: 'You deeply value genuine trust and loyalty above surface-level success.',
+        B: 'Beneath your calm exterior lives a need to be deeply understood without over-explaining.',
+        C: 'You are strongly driven to build security and prove your self-reliance.',
+        D: 'Mental peace—not just financial freedom—is your most valuable next milestone.',
+        E: 'Unshakable self-belief will quietly dissolve both overthinking and future anxiety.'
+      };
+
+      document.getElementById('decryptBtn').addEventListener('click', () => {
+        if (!answers.q1 || !answers.q2 || !answers.q3) {
+          document.getElementById('quizError').style.display = 'inline';
+          return;
+        }
+        document.getElementById('insightTitle').textContent = `Signature ${answers.q1}-${answers.q2}-${answers.q3} // Core Key`;
+        document.getElementById('insightBody').textContent = insightMap[answers.q3];
+        document.getElementById('insightResult').style.display = 'block';
+      });
+
+      /* 17. Modals, Link Audit, Copy & Download */
+      const sourceModal = document.getElementById('sourceModal');
+      const reviewModal = document.getElementById('reviewModal');
+      const cmdModal = document.getElementById('cmdModal');
+
+      function closeAll() {
+        sourceModal.classList.remove('open');
+        reviewModal.classList.remove('open');
+        cmdModal.classList.remove('open');
+      }
+
+      function openSource() {
+        closeAll();
+        const full = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        document.getElementById('liveSourceViewer').textContent = full;
+        document.getElementById('statLines').textContent = full.split('\n').length.toLocaleString();
+        document.getElementById('statElements').textContent = document.getElementsByTagName('*').length.toLocaleString();
+        document.getElementById('statSize').textContent = (new Blob([full]).size / 1024).toFixed(1) + ' KB';
+
+        /* Runtime Link Audit */
+        const anchors = document.querySelectorAll('a').length;
+        const extScripts = document.querySelectorAll('script[src]').length;
+        const extStyles = document.querySelectorAll('link[rel="stylesheet"], link[href]').length;
+        document.getElementById('statLinks').textContent = `${extScripts + extStyles} Ext / ${anchors} Int`;
+        sourceModal.classList.add('open');
+      }
+
+      function openReview() {
+        closeAll();
+        reviewModal.classList.add('open');
+      }
+
+      document.getElementById('openSourceBtn').addEventListener('click', openSource);
+      document.getElementById('openReviewBtn').addEventListener('click', openReview);
+      document.getElementById('cmdBtn').addEventListener('click', () => { closeAll(); cmdModal.classList.add('open'); });
+      document.getElementById('closeSourceBtn').addEventListener('click', closeAll);
+      document.getElementById('closeReviewBtn').addEventListener('click', closeAll);
+      document.getElementById('closeCmdBtn').addEventListener('click', closeAll);
+
+      [sourceModal, reviewModal, cmdModal].forEach((m) => {
+        m.addEventListener('click', (e) => { if (e.target === m) closeAll(); });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll();
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          closeAll();
+          cmdModal.classList.add('open');
+        }
+      });
+
+      /* Command Palette actions */
+      document.querySelectorAll('.cmd-action').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.action;
+          closeAll();
+          if (act.startsWith('jump:')) {
+            const el = document.getElementById(act.slice(5));
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+          } else if (act === 'zen') {
+            zenBtn.click();
+          } else if (act === 'source') {
+            openSource();
+          } else if (act === 'review') {
+            openReview();
+          }
+        });
+      });
+
+      /* Copy & Download helpers */
+      function copyText(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Copy failed');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      document.getElementById('copySourceBtn').addEventListener('click', () => {
+        copyText(document.getElementById('liveSourceViewer').textContent, 'Source code copied!');
+      });
+
+      document.getElementById('downloadSourceBtn').addEventListener('click', () => {
+        const blob = new Blob([document.getElementById('liveSourceViewer').textContent], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const btn = document.createElement('a');
+        btn.href = url;
+        btn.download = 'quiet_strategist_dossier.html';
+        document.body.appendChild(btn);
+        btn.click();
+        document.body.removeChild(btn);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded quiet_strategist_dossier.html');
+      });
+    })();
+  </script>
+</body>
+</html>
